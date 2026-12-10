@@ -9,7 +9,35 @@ const CONFIG = {
   webhookUrl: ""
 };
 
+const PRESETS = {
+  remzona: {
+    brandName: "Rem zona",
+    city: "Ухта",
+    address: "Печорская ул., 36",
+    hours: "Ежедневно, 09:00–19:00"
+  },
+  oktanp: {
+    brandName: "Октан+",
+    city: "Усинск",
+    address: "ул. Промышленная, 21а",
+    hours: "с 09:00"
+  },
+  oktan: {
+    brandName: "Октан",
+    city: "Усинск",
+    address: "ул. Луговая, 59"
+  },
+  kaskad: {
+    brandName: "КАСКАД",
+    city: "Усинск",
+    address: "Магистральная ул., 5"
+  }
+};
+
 const params = new URLSearchParams(window.location.search);
+
+const preset = PRESETS[params.get("s")];
+if (preset) Object.assign(CONFIG, preset);
 
 if (params.get("name")) CONFIG.brandName = params.get("name");
 if (params.get("city")) CONFIG.city = params.get("city");
