@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>СеверХод — ремонт подвески и сход-развал</title>
+  <meta
+    name="description"
+    content="Диагностика и ремонт подвески, сход-развал 3D. Смета до начала работ, запчасти в наличии или ваши."
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__row">
+      <a class="brand" href="#top" data-bind="brandName">СеверХод</a>
+      <nav class="nav" aria-label="Разделы">
+        <a href="#services">Работы и цены</a>
+        <a href="#process">Как проходит</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#booking">Запись</a>
+      </nav>
+      <a class="btn btn--ghost header__call" id="headerPhone" href="tel:+79000000000">+7 (900) 000-00-00</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          
+          <h1>Ремонт подвески и сход-развал 3D со сметой до подъёмника</h1>
+          <p class="lead">
+            Показываем люфт и износ прямо под машиной. Не меняем исправные узлы «заодно» и не поднимаем цену без звонка.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#booking">Записаться в бокс</a>
+            <a class="btn btn--ghost" id="heroTg" href="https://t.me" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+          </div>
+          <ul class="facts" aria-label="Условия работы">
+            <li><strong>40 мин</strong><span>осмотр на подъёмнике</span></li>
+            <li><strong>Свои / наши</strong><span>запчасти без навязывания</span></li>
+            <li><strong>12 мес.</strong><span>гарантия на работы</span></li>
+          </ul>
+        </div>
+
+        <aside class="panel" aria-label="Быстрый расчёт">
+          <p class="panel__title">Что чаще всего стучит зимой</p>
+          <ul class="symptoms">
+            <li><span>Глухой стук на гребёнке</span><strong>Стойки и втулки стабилизатора</strong></li>
+            <li><span>Уводит руль, подъедает край</span><strong>Люфт тяг + сход-развал</strong></li>
+            <li><span>Гул нарастает после 60 км/ч</span><strong>Ступичный подшипник</strong></li>
+            <li><span>Раскачка и пробой на ямах</span><strong>Амортизаторы и опоры</strong></li>
+          </ul>
+          <p class="panel__note">
+            При ремонте у нас осмотр входит в заказ-наряд. Отдельно — от 1 200 ₽.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section__head">
+          <h2>Ориентиры по работам и времени в боксе</h2>
+          <p>Точная сумма зависит от закисшего крепежа и конструкции узла — фиксируем до старта.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Фильтр типа авто">
+          <button class="chip is-active" type="button" data-vehicle="sedan">Легковые</button>
+          <button class="chip" type="button" data-vehicle="crossover">Кроссоверы и 4×4</button>
+          <button class="chip" type="button" data-vehicle="commercial">Коммерческий до 3,5 т</button>
+        </div>
+
+        <div class="cards" id="serviceList"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="process">
+      <div class="container">
+        <div class="section__head">
+          <h2>Как проходит визит, чтобы не гадать по счёту</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="steps__num">01</span>
+            <h3>Осмотр при вас или видео</h3>
+            <p>Если не хотите стоять в боксе, пришлём короткое видео люфтов в мессенджер.</p>
+          </li>
+          <li>
+            <span class="steps__num">02</span>
+            <h3>Две колонки в смете</h3>
+            <p>Разделяем «срочно для безопасности» и «походит ещё 10–15 тыс. км».</p>
+          </li>
+          <li>
+            <span class="steps__num">03</span>
+            <h3>Согласование допработ</h3>
+            <p>Закисший болт или срезанная стойка — сначала звонок с ценой, потом болгарка.</p>
+          </li>
+          <li>
+            <span class="steps__num">04</span>
+            <h3>Распечатка углов</h3>
+            <p>После сход-развала отдаём лист «до / после» и отмечаем, что не вывелось.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container faq">
+        <div class="section__head">
+          <h2>Частые вопросы перед записью</h2>
+        </div>
+        <details open>
+          <summary>Можно приехать со своими запчастями?</summary>
+          <p>Да. Гарантия в этом случае действует на установку. Если деталь не подошла по VIN, покажем разницу и не соберём «на авось».</p>
+        </details>
+        <details>
+          <summary>Делаете сход-развал, если есть люфт в подвеске?</summary>
+          <p>Нет смысла: углы уйдут на первых ямах. Сначала покажем, что разбито, и не возьмём деньги за бесполезную регулировку.</p>
+        </details>
+        <details>
+          <summary>Работаете с юрлицами и небольшими автопарками?</summary>
+          <p>Да, закрывающие документы и запись на утро, чтобы машина не выпадала из смены на весь день.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="booking">
+      <div class="container booking">
+        <div>
+          <h2>Запись и ориентир по цене</h2>
+          <p class="lead">
+            Оставьте марку и симптом — перезвоним или напишем с окнами на сегодня-завтра.
+          </p>
+          <div class="meta">
+            <div><span>Режим работы</span><strong data-bind="hours">Пн–Сб, 09:00–20:00</strong></div>
+            <div><span>Адрес</span><strong data-bind="address">ул. Промышленная, 14, бокс 3</strong></div>
+            <div><span>Телефон</span><strong data-bind="phoneDisplay">+7 (900) 000-00-00</strong></div>
+          </div>
+        </div>
+
+        <form class="form" id="leadForm" novalidate>
+          <label>
+            Марка, модель, год
+            <input type="text" name="car" placeholder="Например: Toyota RAV4, 2018" required />
+          </label>
+          <label>
+            Что нужно сделать
+            <select name="service" id="serviceSelect"></select>
+          </label>
+          <label>
+            Запчасти
+            <select name="parts">
+              <option value="Подберите вы">Подберите вы (2 варианта по цене)</option>
+              <option value="Привезу свои">Привезу свои</option>
+              <option value="Пока не знаю">Пока не знаю</option>
+            </select>
+          </label>
+          <label>
+            Телефон или @telegram
+            <input type="text" name="contact" placeholder="+7 912 000-00-00 или @nick" required />
+          </label>
+          <button class="btn btn--primary btn--full" type="submit">Запросить окно и расчёт</button>
+          <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__row">
+     <span><strong data-bind="brandName">СеверХод</strong> · ремонт подвески и сход-развал</span>
+    <span>По предварительной записи · <span data-bind="hours">Пн–Сб, 09:00–20:00</span></span>
+
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a class="btn btn--ghost" id="mobileCall" href="tel:+79000000000">Позвонить</a>
+    <a class="btn btn--primary" href="#booking">Записаться</a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
