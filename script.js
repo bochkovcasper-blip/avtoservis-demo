@@ -9,6 +9,29 @@ const CONFIG = {
   webhookUrl: ""
 };
 
+const params = new URLSearchParams(window.location.search);
+
+if (params.get("name")) CONFIG.brandName = params.get("name");
+if (params.get("city")) CONFIG.city = params.get("city");
+if (params.get("addr")) CONFIG.address = params.get("addr");
+if (params.get("hours")) CONFIG.hours = params.get("hours");
+
+if (params.get("phone")) {
+  const digits = params.get("phone").replace(/\D/g, "");
+  if (digits.length === 11) {
+    const normalized = digits.startsWith("8") ? `7${digits.slice(1)}` : digits;
+    CONFIG.phoneRaw = `+${normalized}`;
+    CONFIG.phoneDisplay = `+7 (${normalized.slice(1, 4)}) ${normalized.slice(4, 7)}-${normalized.slice(7, 9)}-${normalized.slice(9, 11)}`;
+  }
+}
+
+if (params.get("tg")) {
+  const tg = params.get("tg").replace(/^@/, "");
+  CONFIG.telegramUrl = `https://t.me{tg}`;
+}
+
+document.title = `${CONFIG.brandName} — ремонт подвески и развал-схождение`;
+
 const MULTIPLIERS = {
   sedan: 1,
   crossover: 1.2,
@@ -20,10 +43,10 @@ const SERVICES = [
     title: "Осмотр подвески на подъёмнике",
     basePrice: 1200,
     duration: "40 мин",
-    desc: "Люфты, пыльники, сайлентблоки, тормозные шланги. При ремонте у нас — 0 ₽."
+    desc: "Люфты, пыльники, сайлентблоки, тормозные шланги. При ремонте у нас — 0\u00A0₽."
   },
   {
-    title: "Сход-развал 3D (одна ось)",
+    title: "Развал-схождение (одна ось)",
     basePrice: 2200,
     duration: "45–60 мин",
     desc: "После проверки люфтов. Отдаём распечатку углов до и после регулировки."
@@ -38,7 +61,7 @@ const SERVICES = [
     title: "Передние амортизаторы (пара)",
     basePrice: 4800,
     duration: "2–3 ч",
-    desc: "С проверкой опор, отбойников и пыльников. После работ рекомендуем сход-развал."
+    desc: "С проверкой опор, отбойников и пыльников. После работ рекомендуем развал-схождение."
   },
   {
     title: "Ступичный подшипник",
@@ -55,7 +78,7 @@ const SERVICES = [
 ];
 
 const formatRub = (value) =>
-  `${Math.round(value / 100) * 100}`.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
+  `${Math.round(value / 100) * 100}`.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0") + "\u00A0₽";
 
 document.querySelectorAll("[data-bind]").forEach((el) => {
   const key = el.dataset.bind;
@@ -128,11 +151,10 @@ leadForm.addEventListener("submit", async (event) => {
     return;
   }
 
-   if (!CONFIG.webhookUrl) {
+  if (!CONFIG.webhookUrl) {
     formStatus.textContent = `Заявка на «${data.service}» (${data.car}) не ушла онлайн — позвоните: ${CONFIG.phoneDisplay}`;
     return;
   }
-
 
   formStatus.textContent = "Отправляем...";
   try {
